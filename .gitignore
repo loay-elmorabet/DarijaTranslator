@@ -1,0 +1,20 @@
+﻿# Build & IDE outputs
+**/target/
+**/.idea/
+**/*.iml
+.vscode/
+.DS_Store
+
+# Mobile / JS dependencies & builds
+**/node_modules/
+**/.expo/
+**/dist/
+**/build/
+
+# Python caches
+**/__pycache__/
+**/*.pyc
+**/.venv/
+
+# Secrets
+**/.env
