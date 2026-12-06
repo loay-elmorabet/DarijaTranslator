@@ -23,5 +23,5 @@ Full-stack translation system built with a **Jakarta EE / JAX-RS** backend deplo
 
 ```json
 {
-  "text": "Hello, how are you?"
+  "text": "Hello World?"
 }
