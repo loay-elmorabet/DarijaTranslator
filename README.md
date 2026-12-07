@@ -16,15 +16,13 @@ Full-stack translation system built with a **Jakarta EE / JAX-RS** backend deplo
 2. **Security & CORS Layer (WildFly / JAX-RS):** `CorsFilter` handles cross-origin headers and `OPTIONS` preflight requests, while `BasicAuthentication` verifies HTTP Basic credentials before allowing access to `TranslatorResource`.
 3. **Backend → Gemini API (`HTTPS / 443`):** `TranslatorResource` passes the input text to `GeminiService`, which sends a `POST` request to the Google Gemini `generateContent` endpoint using the configured API key, model, and system prompt, extracts the translated Darija text, and returns a `TranslateResponse`.
 
-## UML Diagrams
-
 ### Class Diagram
 
-<!-- Add your class diagram here, for example: ![Class Diagram](uml/class-diagram.png) -->
+![Class Diagram](uml/class-diagram.png)
 
 ### Deployment Diagram
 
-<!-- Add your deployment diagram here, for example: ![Deployment Diagram](uml/deployment-diagram.png) -->
+![Deployment Diagram](uml/deployment-diagram.png)
 
 ## Backend Classes & Adding Security/CORS Filters
 
