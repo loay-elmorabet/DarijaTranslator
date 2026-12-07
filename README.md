@@ -130,11 +130,11 @@ standalone.bat -b 0.0.0.0
 
 **Screenshots**
 
-Authorization tab (Basic Auth: `admin` / `change-me`):
+Request body and response (`200 OK`):
 
 ![Postman - Basic Auth](postman1.png)
 
-Request body and response (`200 OK`):
+Authorization tab (Basic Auth: `admin` / `change-me`):
 
 ![Postman - Request and Response](postman2.png)
 
