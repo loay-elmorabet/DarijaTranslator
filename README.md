@@ -16,6 +16,16 @@ Full-stack translation system built with a **Jakarta EE / JAX-RS** backend deplo
 2. **Security & CORS Layer (WildFly / JAX-RS):** `CorsFilter` handles cross-origin headers and `OPTIONS` preflight requests, while `BasicAuthentication` verifies HTTP Basic credentials before allowing access to `TranslatorResource`.
 3. **Backend → Gemini API (`HTTPS / 443`):** `TranslatorResource` passes the input text to `GeminiService`, which sends a `POST` request to the Google Gemini `generateContent` endpoint using the configured API key, model, and system prompt, extracts the translated Darija text, and returns a `TranslateResponse`.
 
+## UML Diagrams
+
+### Class Diagram
+
+<!-- Add your class diagram here, for example: ![Class Diagram](uml/class-diagram.png) -->
+
+### Deployment Diagram
+
+<!-- Add your deployment diagram here, for example: ![Deployment Diagram](uml/deployment-diagram.png) -->
+
 ## Backend Classes & Adding Security/CORS Filters
 
 ### Core Service & DTO Classes
@@ -46,7 +56,7 @@ Both classes implement JAX-RS filter interfaces (`jakarta.ws.rs.container.Contai
 
 ## Configuration & Environment Variables
 
-Configure the backend environment (via OS environment variables, WildFly `standalone.conf` / `standalone.conf.bat`, or system properties) before starting WildFly:
+Configure the backend environment (via OS environment variables, WildFly `standalone.conf.bat`, or system properties) before starting WildFly:
 
 | Variable / Setting | Purpose | Example |
 | :--- | :--- | :--- |
@@ -68,3 +78,107 @@ Configure the backend environment (via OS environment variables, WildFly `standa
 {
   "text": "Hello World?"
 }
+```
+
+### Response Payload (Example)
+
+```json
+{
+  "translation": "السلام عليكم / أهلا بالعالم!"
+}
+```
+
+## Running the Backend (WildFly)
+
+1. Set `GEMINI_API_KEY` and your Basic Auth credentials in your environment or WildFly startup config.
+2. Package `TranslatorService` into a `.war` file (e.g., `translator-service.war`).
+3. Start WildFly bound to all interfaces (`-b 0.0.0.0`) so other devices on your network (like the mobile phone) can reach port `8080`:
+
+```
+standalone.bat -b 0.0.0.0
+```
+
+4. Deploy the `.war` to WildFly (`deployments/` folder or WildFly CLI/console) and verify it is deployed without errors.
+
+## Testing & Running Every Client
+
+> **LAN IP Note:** When testing from another device or Expo Go, replace `localhost` with your host machine's current local IPv4 address (check it with `ipconfig`), such as `http://192.168.1.4:8080/translator-service/restapi/translate`. Because DHCP can assign a new IPv4 address over time, update the client `API_URL` whenever your IP changes.
+
+### 1. Postman
+
+1. Create a new **POST** request to `http://localhost:8080/translator-service/restapi/translate` (or `http://<HOST_IP>:8080/translator-service/restapi/translate`).
+2. Go to the **Authorization** tab → select **Basic Auth** → enter your configured username and password.
+3. Go to the **Headers** tab → make sure `Content-Type` is set to `application/json`.
+4. Go to the **Body** tab → select **raw** and **JSON**, then enter:
+
+```json
+{
+  "text": "Hello World?"
+}
+```
+
+5. Click **Send** and verify a `200 OK` response containing the Darija `translation` field (or `401 Unauthorized` if credentials are wrong or missing).
+
+### 2. Chrome Extension (`ChromeExtension/`)
+
+1. Open Chrome and go to `chrome://extensions/`.
+2. Enable **Developer mode** (top-right toggle).
+3. Click **Load unpacked** and select the `ChromeExtension/` folder.
+4. Make sure the extension points to `http://localhost:8080/translator-service/restapi/translate` (or `http://<HOST_IP>:8080/...`) with matching Basic Auth credentials.
+5. Select text on any webpage (or open the extension popup), trigger the translation, and check the Darija output.
+
+### 3. Mobile Client (`ClientMobile/` — React Native / Expo Go)
+
+1. Check your computer's local IPv4 address with `ipconfig` and set `API_URL` in `ClientMobile`:
+
+```javascript
+const API_URL = "http://<YOUR_PC_IP>:8080/translator-service/restapi/translate";
+```
+
+2. Make sure your phone and PC are on the **same Wi-Fi network** and that port `8080` is allowed through your firewall.
+3. Start the Expo server inside `ClientMobile/`:
+
+```
+cd ClientMobile
+npm install
+npx expo start
+```
+
+4. Scan the QR code with **Expo Go** on your phone, enter text, and test translating to Darija.
+
+### 4. PHP Client (`ClientPHP/`)
+
+**Option A — WampServer**
+
+1. Copy your `ClientPHP` project into `C:\wamp64\www\DarijaTranslator` (or your WampServer `www` folder).
+2. Start WampServer and wait until the tray icon turns green (Apache active).
+3. Open `http://localhost/DarijaTranslator/` (or your PHP entry file path) in your browser and submit text to translate.
+
+**Option B — PHP built-in server (quick local test)**
+
+1. Open a terminal in `ClientPHP` and run:
+
+```
+cd ClientPHP
+php -S localhost:8000
+```
+
+2. Open `http://localhost:8000` in your browser, submit the translation form, and verify the returned Darija translation.
+
+### 5. Python Client (`ClientPython/`)
+
+1. Make sure Python 3 and `requests` are installed:
+
+```
+pip install requests
+```
+
+2. Check that the target endpoint (`http://localhost:8080/translator-service/restapi/translate` or `http://<HOST_IP>:8080/...`) and the Basic Auth credentials in the script are correct.
+3. Run the Python client from the terminal:
+
+```
+cd ClientPython
+python main.py
+```
+
+(Replace `main.py` with the actual filename in `ClientPython/`, such as `client.py` or `translate.py`.)
