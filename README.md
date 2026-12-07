@@ -197,7 +197,5 @@ pip install requests
 
 ```
 cd ClientPython
-python main.py
+python client.py
 ```
-
-(Replace `main.py` with the actual filename in `ClientPython/`, such as `client.py` or `translate.py`.)
