@@ -167,7 +167,7 @@ npx expo start
 
 ### 4. PHP Client (`ClientPHP/`)
 
-** WampServer**
+WampServer
 
 1. Copy your `ClientPHP` project into `C:\wamp64\www\DarijaTranslator` (or your WampServer `www` folder).
 2. Start WampServer and wait until the tray icon turns green (Apache active).
