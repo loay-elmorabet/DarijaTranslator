@@ -61,7 +61,7 @@ Configure the backend environment (via OS environment variables, WildFly `standa
 | `GEMINI_API_KEY` | Google Gemini API key used by `GeminiService` | `AIza...` (never commit real keys) |
 | `GEMINI_MODEL` | Gemini model identifier (if configurable) | `gemini-2.5-flash` |
 | `API_BASIC_USER` | Expected HTTP Basic Auth username | `admin` |
-| `API_BASIC_PASS` | Expected HTTP Basic Auth password | `secret123` |
+| `API_BASIC_PASS` | Expected HTTP Basic Auth password | `change-me` |
 
 ## API Contract
 
@@ -69,6 +69,17 @@ Configure the backend environment (via OS environment variables, WildFly `standa
 - **Headers:**
   - `Content-Type: application/json`
   - `Authorization: Basic <Base64(username:password)>`
+
+### Basic Authentication Credentials
+
+The endpoint is protected with HTTP Basic Auth. Use these credentials in every client:
+
+| Field | Value |
+| :--- | :--- |
+| Username | `admin` |
+| Password | `change-me` |
+
+These values come from `API_BASIC_USER` and `API_BASIC_PASS`. Change the password before any real deployment.
 
 ### Request Payload
 
@@ -105,7 +116,7 @@ standalone.bat -b 0.0.0.0
 ### 1. Postman
 
 1. Create a new **POST** request to `http://localhost:8080/translator-service/restapi/translate` (or `http://<HOST_IP>:8080/translator-service/restapi/translate`).
-2. Go to the **Authorization** tab → select **Basic Auth** → enter your configured username and password.
+2. Go to the **Authorization** tab → select **Basic Auth** → enter the username `admin` and the password `change-me`.
 3. Go to the **Headers** tab → make sure `Content-Type` is set to `application/json`.
 4. Go to the **Body** tab → select **raw** and **JSON**, then enter:
 
@@ -116,6 +127,16 @@ standalone.bat -b 0.0.0.0
 ```
 
 5. Click **Send** and verify a `200 OK` response containing the Darija `translation` field (or `401 Unauthorized` if credentials are wrong or missing).
+
+**Screenshots**
+
+Authorization tab (Basic Auth: `admin` / `change-me`):
+
+![Postman - Basic Auth](postman1.png)
+
+Request body and response (`200 OK`):
+
+![Postman - Request and Response](postman2.png)
 
 ### 2. Chrome Extension (`ChromeExtension/`)
 
