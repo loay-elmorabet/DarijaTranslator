@@ -167,15 +167,12 @@ npx expo start
 
 ### 4. PHP Client (`ClientPHP/`)
 
-**Option A — WampServer**
+** WampServer**
 
 1. Copy your `ClientPHP` project into `C:\wamp64\www\DarijaTranslator` (or your WampServer `www` folder).
 2. Start WampServer and wait until the tray icon turns green (Apache active).
 3. Open `http://localhost/DarijaTranslator/` (or your PHP entry file path) in your browser and submit text to translate.
 
-```
-
-2. Open `http://localhost:8000` in your browser, submit the translation form, and verify the returned Darija translation.
 
 ### 5. Python Client (`ClientPython/`)
 
