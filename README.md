@@ -18,11 +18,11 @@ Full-stack translation system built with a **Jakarta EE / JAX-RS** backend deplo
 
 ### Class Diagram
 
-![Class Diagram](uml/class-diagram.png)
+![Class Diagram](TranslatorServiceCD.png)
 
 ### Deployment Diagram
 
-![Deployment Diagram](uml/deployment-diagram.png)
+![Deployment Diagram](TranslatorServiceDeploy.png)
 
 ## Backend Classes & Adding Security/CORS Filters
 
