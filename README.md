@@ -82,7 +82,7 @@ Configure the backend environment (via OS environment variables, WildFly `standa
 
 ```json
 {
-  "translation": "السلام عليكم / أهلا بالعالم!"
+  "translation": " أهلا بالعالم"
 }
 ```
 
