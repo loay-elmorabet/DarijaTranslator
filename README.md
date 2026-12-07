@@ -173,13 +173,6 @@ npx expo start
 2. Start WampServer and wait until the tray icon turns green (Apache active).
 3. Open `http://localhost/DarijaTranslator/` (or your PHP entry file path) in your browser and submit text to translate.
 
-**Option B — PHP built-in server (quick local test)**
-
-1. Open a terminal in `ClientPHP` and run:
-
-```
-cd ClientPHP
-php -S localhost:8000
 ```
 
 2. Open `http://localhost:8000` in your browser, submit the translation form, and verify the returned Darija translation.
